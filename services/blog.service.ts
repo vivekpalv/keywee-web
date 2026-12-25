@@ -1,5 +1,4 @@
-const WP_API_URL =
-  process.env.NEXT_PUBLIC_WP_API_URL || "https://YOUR_WP_DOMAIN/wp-json/wp/v2";
+const WP_API_URL = process.env.NEXT_PUBLIC_WP_API_URL;
 
 export interface WPPost {
   id: number;
@@ -25,11 +24,11 @@ export async function getBlogs(
 ): Promise<{ posts: WPPost[]; totalPages: number }> {
   const res = await fetch(
     `${WP_API_URL}/posts?_embed&page=${page}&per_page=${perPage}`,
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 300 } }
   );
 
   if (!res.ok) {
-    return { posts: [], totalPages: 1 };
+    throw new Error("WordPress is not answering");
   }
 
   const totalPages = Number(res.headers.get("X-WP-TotalPages") || 1);
@@ -40,18 +39,37 @@ export async function getBlogs(
 
 export async function getBlogBySlug(slug: string): Promise<WPPost | null> {
   const res = await fetch(
-    `${WP_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed`,
-    { next: { revalidate: 60 } }
+    `${WP_API_URL}/posts?_embed&slug=${encodeURIComponent(slug)}`,
+    { next: { revalidate: 300 } }
   );
 
-  if (!res.ok) return null;
+  if (!res.ok) {
+    throw new Error("WordPress is not answering");
+  }
 
   const posts: WPPost[] = await res.json();
   return posts.length > 0 ? posts[0] : null;
 }
 
-export function getFeaturedImage(post: WPPost): string | null {
-  return post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null;
+export function getFeaturedImage(post: WPPost): {
+  url: string;
+  alt: string;
+} | null {
+  const media = post._embedded?.["wp:featuredmedia"]?.[0];
+  if (!media?.source_url) return null;
+
+  const fallbackAlt = post.title.rendered.replace(/<[^>]+>/g, "").trim();
+  return {
+    url: media.source_url,
+    alt: media.alt_text?.trim() || fallbackAlt,
+  };
+}
+
+export function rewriteInternalLinks(html: string): string {
+  return html.replace(
+    /https?:\/\/cms\.keywee\.in\/(?!wp-content)/g,
+    "https://www.keywee.in/blog/"
+  );
 }
 
 export function getAuthorName(post: WPPost): string {
