@@ -107,7 +107,9 @@
 //   );
 // }
 
+// app/blog/page.tsx
 import Link from "next/link";
+import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
@@ -116,6 +118,12 @@ import {
   getAuthorName,
   formatDate,
 } from "@/services/blog.service";
+
+export const metadata: Metadata = {
+  title: { absolute: "Architecture and Interior Design Blog | Keywee" },
+  description:
+    "Ideas and guides on architecture, interiors and finding the right designer.",
+};
 
 interface BlogPageProps {
   searchParams: Promise<{ page?: string }>;
@@ -154,7 +162,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {posts.map((post) => {
-                const imageUrl = getFeaturedImage(post);
+                const featuredImage = getFeaturedImage(post);
                 return (
                   <Link
                     key={post.id}
@@ -163,10 +171,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   >
                     {/* Thumbnail */}
                     <div className="aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                      {imageUrl ? (
+                      {featuredImage ? (
                         <img
-                          src={imageUrl}
-                          alt={post.title.rendered}
+                          src={featuredImage.url}
+                          alt={featuredImage.alt}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (

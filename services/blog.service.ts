@@ -1,4 +1,5 @@
-const WP_API_URL = process.env.NEXT_PUBLIC_WP_API_URL;
+const WP_API_URL =
+  process.env.NEXT_PUBLIC_WP_API_URL || "https://cms.keywee.in/wp-json/wp/v2";
 
 export interface WPPost {
   id: number;
