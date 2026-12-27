@@ -28,7 +28,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-3">1. PARTIES, DEFINITIONS AND INTERPRETATION</h2>
               <p className="mb-3">
-                1.1 This Agreement is executed electronically between GM Key Wee Private Limited, a company incorporated under the Companies Act, 2013, CIN [U74102HR2026PTC150012], having its registered office at [D-26 EBD 114, Sector 114, Palam Vihar (Gurgaon), Palam Vihar, Gurgaon, Haryana, India, 122017] (the "Company", "we", "us"), and the person or entity accepting these terms (the "Architect", "you"). This Agreement is a contract in electronic form within the meaning of Section 10A of the Information Technology Act, 2000 and does not require a physical signature or a physical stamp to be valid and enforceable.
+                1.1 This Agreement is executed electronically between GM Key Wee Private Limited, a company incorporated under the Companies Act, 2013, CIN U74102HR2026PTC150012, having its registered office at D-26 EBD 114, Sector 114, Palam Vihar (Gurgaon), Palam Vihar, Gurgaon, Haryana, India, 122017 (the "Company", "we", "us"), and the person or entity accepting these terms (the "Architect", "you"). This Agreement is a contract in electronic form within the meaning of Section 10A of the Information Technology Act, 2000 and does not require a physical signature or a physical stamp to be valid and enforceable.
               </p>
               <p className="mb-2">1.2 In this Agreement, unless the context requires otherwise:</p>
               <ul className="list-[lower-alpha] space-y-2 pl-6 mb-3">

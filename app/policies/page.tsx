@@ -1,7 +1,13 @@
 // app/policies/page.tsx
+import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import React from "react";
+
+export const metadata: Metadata = {
+  title: { absolute: "Privacy Notice | Keywee" },
+  description: "Read how Keywee handles your personal data.",
+};
 
 export default function PrivacyPolicyPage() {
   return (
@@ -11,7 +17,7 @@ export default function PrivacyPolicyPage() {
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="border-b border-zinc-200 dark:border-zinc-800 pb-6">
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Keywee Privacy Notice</h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 font-medium">Version 1.0 · Effective from [date of publication]</p>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 font-medium">Version 1.0 · Effective from 7 July 2026</p>
           </div>
 
           <div className="space-y-10 text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base">
@@ -159,7 +165,7 @@ export default function PrivacyPolicyPage() {
                     </tr>
                     <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
                       <td className="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-200 align-top">Plan chosen, invoices, payment records and TDS certificates</td>
-                      <td className="px-4 py-3 align-top">Billing, invoicing, taxation and accounting. Card and bank details you enter at checkout are processed by our payment gateway partner, [gateway name].</td>
+                      <td className="px-4 py-3 align-top">Billing, invoicing, taxation and accounting. Card and bank details you enter at checkout are processed by our payment gateway partner, Razorpay.</td>
                     </tr>
                     <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
                       <td className="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-200 align-top">Enquiries you receive and your responses</td>
@@ -374,7 +380,7 @@ export default function PrivacyPolicyPage() {
 
               <div className="space-y-4">
                 <p>
-                  <span className="font-bold text-zinc-900 dark:text-white">How to make a request:</span> email GMKEYWEE@GMAIL.COM, or use [in-app path, e.g. Profile › Privacy]. Include your name and registered mobile number. We may ask you to confirm your identity. We acknowledge requests within 48 hours and aim to resolve them within one month.
+                  <span className="font-bold text-zinc-900 dark:text-white">How to make a request:</span> email GMKEYWEE@GMAIL.COM, or submit a request via our Contact Us page (www.keywee.in/contact). Include your name and registered mobile number. We may ask you to confirm your identity. We acknowledge requests within 48 hours and aim to resolve them within one month.
                 </p>
                 <p className="font-bold text-zinc-900 dark:text-white">What happens when you withdraw consent:</p>
                 <ul className="list-disc pl-6 space-y-2">

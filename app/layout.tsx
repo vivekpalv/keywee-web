@@ -33,7 +33,7 @@ export default function RootLayout({
       <head>
         {/* 1. Load the Google Analytics script asynchronously */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-WKXXGM3QDW"
+          src="https://www.googletagmanager.com/gtag/js?id=G-JJ7XMG4NMS"
           strategy="afterInteractive"
         />
         
@@ -44,7 +44,7 @@ export default function RootLayout({
             function gtag(){window.dataLayer.push(arguments);}
             gtag('js', new Date());
 
-            gtag('config', 'G-WKXXGM3QDW');
+            gtag('config', 'G-JJ7XMG4NMS');
           `}
         </Script>
       </head>
