@@ -1,7 +1,7 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = "https://www.keywee.in";
@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const res = await fetch(
     "https://cms.keywee.in/wp-json/wp/v2/posts?per_page=100",
-    { next: { revalidate: 300 } }
+    { cache: "no-store" }
   );
 
   if (!res.ok) {

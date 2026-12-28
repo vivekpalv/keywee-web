@@ -170,7 +170,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                     className="group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                   >
                     {/* Thumbnail */}
-                    <div className="aspect-[16/10] w-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                    <div className="aspect-16/10 w-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
                       {featuredImage ? (
                         <img
                           src={featuredImage.url}
